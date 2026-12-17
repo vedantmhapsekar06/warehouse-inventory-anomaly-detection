@@ -34,29 +34,7 @@ risk, and what should be done?**
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    subgraph data [Data]
-        A[M5 Walmart sales - store CA_1, 100 SKUs] --> B[Validation and EDA]
-        B --> C[Inventory simulation - stock, orders, counts, labelled anomalies]
-    end
-    subgraph training [Training - ml folder]
-        C --> D[Features - past data only]
-        D --> E[Anomaly detectors - rules, z-score, Isolation Forest, LightGBM]
-        D --> F[Demand forecast - LightGBM 7 and 28 days]
-        D --> G[Stockout classifier and overstock rule]
-        E --> H[Risk score and action]
-        F --> H
-        G --> H
-        H --> M[(Saved models)]
-    end
-    subgraph dashboard [Dashboard - app folder]
-        U[User uploads CSV] --> V[Validate rows and check history]
-        V --> W[Same features and saved models - core.py]
-        M --> W
-        W --> X[Alerts, risk, actions and charts]
-    end
-```
+![Architecture](docs/images/architecture.png)
 
 The pipeline and the dashboard share one code path (`core.py`), so what is evaluated is
 exactly what the dashboard runs.
@@ -110,7 +88,9 @@ warehouse_inventory/
 ├── models/              # trained models, calibrators, metadata
 ├── reports/             # metrics, EDA (figures/, eda.md), alerts, demo upload CSV
 ├── data/raw/            # M5 files go here (not in the repo)
-└── docs/images/         # dashboard screenshots
+└── docs/
+    ├── architecture.py  # draws docs/images/architecture.png
+    └── images/          # architecture diagram, dashboard screenshots
 ```
 
 ## How to run
