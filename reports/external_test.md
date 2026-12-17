@@ -1,0 +1,17 @@
+# External synthetic test (SIMULATED)
+
+Saved models, no retraining. 60 synthetic SKUs x 400 days, seed 2068, 324 injected anomalies.
+
+```
+        task                          method  alert_days  precision  recall    f1  pr_auc  median_days_to_detect  recall_shrinkage  recall_entry_error  recall_duplicate_receipt  recall_demand_spike  recall_entry_record  recall_entry_flow  brier  positive_share  wape  accuracy_1_minus_wape   bias
+     anomaly                           rules       189.0      0.857   0.488 0.622   0.259                    3.5             0.406               0.738                     0.944                0.073                1.000              0.484    NaN             NaN   NaN                    NaN    NaN
+     anomaly                     statistical      1183.0      0.172   0.630 0.270   0.218                    0.0             0.385               0.443                     0.859                0.823                0.400              0.484    NaN             NaN   NaN                    NaN    NaN
+     anomaly                isolation_forest       213.0      0.751   0.531 0.622   0.451                    5.0             0.594               0.426                     0.958                0.219                0.267              0.581    NaN             NaN   NaN                    NaN    NaN
+     anomaly                        combined       304.0      0.842   0.664 0.742   0.552                    2.0             0.698               0.984                     0.972                0.198                1.000              0.968    NaN             NaN   NaN                    NaN    NaN
+    stockout           lightgbm (calibrated)         NaN      0.304   0.404 0.347   0.276                    NaN               NaN                 NaN                       NaN                  NaN                  NaN                NaN  0.053           0.064   NaN                    NaN    NaN
+    stockout rule: on hand + on order <= ROP         NaN      0.173   0.167 0.170   0.082                    NaN               NaN                 NaN                       NaN                  NaN                  NaN                NaN    NaN           0.064   NaN                    NaN    NaN
+ forecast_7d               LightGBM (in use)         NaN        NaN     NaN   NaN     NaN                    NaN               NaN                 NaN                       NaN                  NaN                  NaN                NaN    NaN             NaN 0.354                  0.646 -0.028
+ forecast_7d                        baseline         NaN        NaN     NaN   NaN     NaN                    NaN               NaN                 NaN                       NaN                  NaN                  NaN                NaN    NaN             NaN 0.428                  0.572 -0.033
+forecast_28d               baseline (in use)         NaN        NaN     NaN   NaN     NaN                    NaN               NaN                 NaN                       NaN                  NaN                  NaN                NaN    NaN             NaN 0.233                  0.767 -0.036
+   overstock              days of cover > 60         NaN      0.180   0.204   NaN     NaN                    NaN               NaN                 NaN                       NaN                  NaN                  NaN                NaN    NaN           0.016   NaN                    NaN    NaN
+```

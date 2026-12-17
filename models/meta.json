@@ -1,0 +1,57 @@
+{
+  "anomaly": {
+    "iforest_threshold": 0.6752070617021909,
+    "combined_threshold": 0.5,
+    "combiner_rounds": 334
+  },
+  "forecast": {
+    "h7": {
+      "use_model": true,
+      "params": {
+        "num_leaves": 15,
+        "min_data_in_leaf": 100
+      },
+      "rounds": 334,
+      "fold_wape": [
+        0.40371316657592876,
+        0.4051150865253148,
+        0.35865239055221354
+      ],
+      "fold_baseline_wape": [
+        0.43982546553014146,
+        0.4278710001333616,
+        0.4079777001295591
+      ],
+      "overfit_check": "demand change, not overfitting: out-of-sample error rises +6.7% for the model and +4.0% for the baseline; the rest of the +22.7% gap is in-sample fit"
+    },
+    "h28": {
+      "use_model": false,
+      "params": {
+        "num_leaves": 31,
+        "min_data_in_leaf": 100
+      },
+      "rounds": 144,
+      "fold_wape": [
+        0.333160336524218,
+        0.34911092344279415,
+        0.2697539364977765
+      ],
+      "fold_baseline_wape": [
+        0.3041377205991925,
+        0.2868477253811969,
+        0.2646777533631578
+      ],
+      "overfit_check": "demand change, not overfitting: out-of-sample error rises +5.2% for the model and +14.5% for the baseline; the rest of the +35.0% gap is in-sample fit"
+    }
+  },
+  "stockout": {
+    "use_model": true,
+    "threshold": 0.2803738317757009,
+    "params": {
+      "num_leaves": 31,
+      "min_data_in_leaf": 100
+    },
+    "rounds": 101,
+    "rule_precision": 0.3936091156799604
+  }
+}
