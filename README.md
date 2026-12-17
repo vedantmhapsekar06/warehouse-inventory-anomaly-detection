@@ -35,24 +35,26 @@ risk, and what should be done?**
 ## Architecture
 
 ```mermaid
-flowchart LR
-    subgraph Data
-        A["M5 Walmart sales<br/>store CA_1, 100 SKUs"] --> B["Validation + EDA"]
-        B --> C["Inventory simulation<br/>stock, orders, counts,<br/>labelled anomalies"]
+flowchart TD
+    subgraph data [Data]
+        A[M5 Walmart sales - store CA_1, 100 SKUs] --> B[Validation and EDA]
+        B --> C[Inventory simulation - stock, orders, counts, labelled anomalies]
     end
-    subgraph Models["Training (ml/)"]
-        C --> D["Features<br/>past data only"]
-        D --> E["Anomaly detectors<br/>rules, z-score,<br/>Isolation Forest, LightGBM"]
-        D --> F["Demand forecast<br/>LightGBM 7 / 28 days"]
-        D --> G["Stockout classifier<br/>+ overstock rule"]
-        E & F & G --> H["Risk score + action"]
-        H --> M[("Saved models<br/>models/")]
+    subgraph training [Training - ml folder]
+        C --> D[Features - past data only]
+        D --> E[Anomaly detectors - rules, z-score, Isolation Forest, LightGBM]
+        D --> F[Demand forecast - LightGBM 7 and 28 days]
+        D --> G[Stockout classifier and overstock rule]
+        E --> H[Risk score and action]
+        F --> H
+        G --> H
+        H --> M[(Saved models)]
     end
-    subgraph App["Dashboard (app/)"]
-        U["User uploads CSV"] --> V["Validate rows<br/>check history"]
-        V --> W["Same features +<br/>saved models (core.py)"]
+    subgraph dashboard [Dashboard - app folder]
+        U[User uploads CSV] --> V[Validate rows and check history]
+        V --> W[Same features and saved models - core.py]
         M --> W
-        W --> X["Alerts, risk, actions,<br/>charts in the browser"]
+        W --> X[Alerts, risk, actions and charts]
     end
 ```
 
