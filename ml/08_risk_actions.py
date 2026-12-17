@@ -20,6 +20,10 @@ import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # project root: config, core, sim, evaluation
 import config as C
 import core
 

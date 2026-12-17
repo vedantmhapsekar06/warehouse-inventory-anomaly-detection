@@ -12,12 +12,28 @@ For one store (CA_1) and 100 SKUs, the system:
 5. recommends an action (reorder, expedite, pause purchasing, recount, investigate)
 6. shows the results on a dashboard (Flask + HTML/CSS/JS)
 
+## Dashboard
+
+The dashboard opens empty. Upload a CSV of daily stock records and it scores every SKU with the
+saved models. The screenshots use `reports/demo_upload_SIMULATED.csv` (simulated data).
+
+| Upload | Overview |
+|---|---|
+| ![Upload screen](docs/images/01_upload.jpg) | ![Overview](docs/images/02_overview.jpg) |
+| **Alert detail** | **SKU explorer** |
+| ![Alert detail](docs/images/03_alert_detail.jpg) | ![SKU explorer](docs/images/04_sku_explorer.jpg) |
+
+- **Upload:** drag in or browse for a CSV. Bad rows and SKUs with too little history are reported, not silently dropped.
+- **Overview:** headline counts, the risk mix, alerts by type, the highest-risk alerts and what needs attention on the last day.
+- **Alert detail:** risk score, the reason in plain words, the recommended action, key numbers and the stock around that day.
+- **SKU explorer:** stock history, 7/28-day forecasts, stockout risk, days of cover and every alert for one SKU.
+
 ## Run
 
 1. Download `sales_train_evaluation.csv` (or `sales_train_validation.csv`: the same data ending
    28 days earlier, used automatically if it is the only one), `calendar.csv` and `sell_prices.csv`
    from the Kaggle *M5 Forecasting – Accuracy* competition into `data/raw/`.
-2. `python run_all.py` runs components 1–8 and saves each one's output to `reports/logs/`.
+2. `python run_all.py` runs components 1–9 (in `ml/`) and saves each one's output to `reports/logs/`.
    To restart from one step, use `python run_all.py 05_anomaly.py`.
 3. `python app/app.py` serves the dashboard at http://127.0.0.1:5000. Upload
    `reports/demo_upload_SIMULATED.csv` to try it.
@@ -30,25 +46,27 @@ Python 3.11: `pip install -r requirements.txt`.
 |---|---|
 | `config.py` | Every threshold and constant, each with its reason |
 | `core.py` | Upload validation, features, detection, scoring, risk and actions, shared by the pipeline and the dashboard |
-| `01_load_data.py` | Loads CA_1, sets the chronological split, samples 34/33/33 high/medium/low sellers |
-| `02_validate_eda.py` | Validation log and training-only EDA (`reports/eda.md`, one line per chart) |
-| `03_simulate.py` | Simulated inventory and labels (labels go in a separate file) |
-| `04_features.py` | Features (up to day t) and targets (after day t), split assignment |
-| `05_anomaly.py` | Rules, statistics, Isolation Forest, combined, compared side by side |
-| `06_forecast.py` | LightGBM 7/28-day demand vs baseline, walk-forward tuning, overfitting check |
-| `07_stockout_overstock.py` | Calibrated stockout classifier vs ROP rule, service level achieved, overstock |
-| `09_external_test.py` | Scores the saved models, with no retraining, on an independent synthetic dataset (60 new SKUs x 400 days) |
-| `08_risk_actions.py` | Alerts, risk, bands, weight sensitivity and actions, using the dashboard's own code path |
+| `run_all.py` | Runs the nine components in `ml/` in order |
+| `ml/01_load_data.py` | Loads CA_1, sets the chronological split, samples 34/33/33 high/medium/low sellers |
+| `ml/02_validate_eda.py` | Validation log and training-only EDA (`reports/eda.md`, one line per chart) |
+| `ml/03_simulate.py` | Simulated inventory and labels (labels go in a separate file) |
+| `ml/04_features.py` | Features (up to day t) and targets (after day t), split assignment |
+| `ml/05_anomaly.py` | Rules, statistics, Isolation Forest, combined, compared side by side |
+| `ml/06_forecast.py` | LightGBM 7/28-day demand vs baseline, walk-forward tuning, overfitting check |
+| `ml/07_stockout_overstock.py` | Calibrated stockout classifier vs ROP rule, service level achieved, overstock |
+| `ml/08_risk_actions.py` | Alerts, risk, bands, weight sensitivity and actions, using the dashboard's own code path |
+| `ml/09_external_test.py` | Scores the saved models, with no retraining, on an independent synthetic dataset (60 new SKUs x 400 days) |
 | `evaluation.py` | Strict anomaly scoring shared by components 5 and 9 (uses labels; never loaded by the dashboard) |
 | `sim.py` | Inventory simulation rules for one SKU, shared by components 3 and 9 |
 | `app/` | Flask API and static front end |
+| `docs/images/` | Dashboard screenshots |
 
 ## Results
 
 All numbers come from `python run_all.py` (seed 42). "Test" is the last 278 days of M5
 (2015-07-22 to 2016-04-24): it was never used for training, tuning, thresholds or
 calibration, and it was scored once. "External" is an independent synthetic dataset
-(`09_external_test.py`: 60 new SKUs x 400 days, not M5, different seed) scored by the saved
+(`ml/09_external_test.py`: 60 new SKUs x 400 days, not M5, different seed) scored by the saved
 models with no retraining.
 
 | Task | Metric | Test (M5) | External | Reference |
@@ -117,7 +135,7 @@ models with no retraining.
 - Features use data up to the end of day t (plus the event calendar, which is known in
   advance). Lags and rolling values use `sold`, never demand.
 - Labels, true demand, lost demand and true physical stock are joined only as targets or
-  for evaluation. `04_features.py` asserts that none of them is a model feature.
+  for evaluation. `ml/04_features.py` asserts that none of them is a model feature.
 - Tuning and early stopping use 3 walk-forward folds inside training. Validation is used
   for calibration and thresholds. Test is scored once.
 - A model is kept only if it beats its baseline on every fold. Otherwise the baseline is

@@ -1,5 +1,5 @@
 """
-Strict anomaly scoring, shared by 05_anomaly.py and 09_external_test.py. Uses labels, so it
+Strict anomaly scoring, shared by ml/05_anomaly.py and ml/09_external_test.py. Uses labels, so it
 is for evaluation only and is never imported by the dashboard.
 
 Each labelled anomaly has "signal days": the day it happens and the first physical count

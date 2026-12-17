@@ -15,6 +15,10 @@ import json
 import numpy as np
 import pandas as pd
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # project root: config, core, sim, evaluation
 import config as C
 
 rng = np.random.default_rng(C.SEED)

@@ -1,6 +1,6 @@
 """
-The simulation rules for one SKU, shared by 03_simulate.py (M5 demand) and
-09_external_test.py (independent synthetic demand). Everything it produces is SIMULATED.
+The simulation rules for one SKU, shared by ml/03_simulate.py (M5 demand) and
+ml/09_external_test.py (independent synthetic demand). Everything it produces is SIMULATED.
 
 Per day, in this order:
   1. opening = yesterday's recorded close (or yesterday's count: records are reset to the count)
